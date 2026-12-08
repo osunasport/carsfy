@@ -6,7 +6,7 @@
 #   - segunda revisión con Codex/OpenAI apagada (codex_reviews disabled)
 #   - telemetría apagada (telemetry off)
 #   - paquete release (/build-check, /land-and-deploy, ...) además del Core-10
-#   - guardia de comandos destructivos activa (hook PreToolUse) y skill /guard
+#   - guardia de comandos destructivos activa (PreToolUse en .claude/settings.json) y skill /guard
 #   - sin comprobación de versiones ni autoactualización (commit fijado abajo)
 
 # Nunca bloquea la sesión: cualquier fallo queda en ~/.gstack-nube.log y sale con 0.
@@ -53,6 +53,10 @@ fi
   GSTACK_INSTALL_BUN=1 ./setup --host claude --pack release --include guard \
     --destructive-guard --no-plan-tune-hooks --no-skill-routing \
     --no-harness-auto --yes </dev/null
+
+  # La guardia la lanza el PreToolUse de .claude/settings.json del repo, que
+  # Claude Code lee al arrancar; se quita la copia global para no duplicarla.
+  "$G/bin/gstack-settings-hook" remove-source --source gstack-destructive-guard || true
 
   # Comprobación final de los cuatro ajustes.
   t=$("$C" get telemetry); c=$("$C" get codex_reviews); d=$("$C" get destructive_guard)
