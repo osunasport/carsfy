@@ -18,8 +18,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "G=\"$HOME/.claude/skills/gstack/hosts/claude/hooks/destructive-guard-hook\"; [ \"$CLAUDE_CODE_REMOTE\" = true ] && [ -x \"$G\" ] && PATH=\"$HOME/.bun/bin:$HOME/.local/bin:$PATH\" \"$G\"; exit 0",
-            "timeout": 10
+            "command": "G=\"$HOME/.claude/skills/gstack/hosts/claude/hooks/destructive-guard-hook\"; [ \"$CLAUDE_CODE_REMOTE\" = true ] && [ -x \"$G\" ] && PATH=\"$HOME/.local/bin:$HOME/.bun/bin:$PATH\" CLAUDE_CODE_ENTRYPOINT=cli GSTACK_SESSION_KIND=interactive \"$G\"; exit 0",
+            "timeout": 20
           }
         ]
       }
