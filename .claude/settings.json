@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/gstack-nube.sh\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "G=\"$HOME/.claude/skills/gstack/hosts/claude/hooks/destructive-guard-hook\"; [ \"$CLAUDE_CODE_REMOTE\" = true ] && [ -x \"$G\" ] && PATH=\"$HOME/.local/bin:$HOME/.bun/bin:$PATH\" CLAUDE_CODE_ENTRYPOINT=cli GSTACK_SESSION_KIND=interactive \"$G\"; exit 0",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
